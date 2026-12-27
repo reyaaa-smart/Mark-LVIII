@@ -60,7 +60,11 @@ def control_device(device: str, command: str) -> dict[str, Any]:
         }
     try:
         result = adapter.control(action)
-        if not isinstance(result, dict) or "ok" not in result:
+        # Treat only an explicit boolean True as success. Values such as the
+        # string "false", 1, or a missing status must never be spoken as success.
+        if (not isinstance(result, dict)
+                or type(result.get("ok")) is not bool
+                or not isinstance(result.get("message", ""), str)):
             return {"ok": False, "message": "Device adapter returned an invalid response."}
         return result
     except Exception as exc:
