@@ -1,0 +1,29 @@
+name: Room-control safety tests
+
+on:
+  push:
+    branches: [jarvis-lite]
+    paths:
+      - "core/room_devices.py"
+      - "actions/room_control.py"
+      - "tests/test_room_devices.py"
+      - ".github/workflows/room-control-tests.yml"
+  pull_request:
+    paths:
+      - "core/room_devices.py"
+      - "actions/room_control.py"
+      - "tests/test_room_devices.py"
+      - ".github/workflows/room-control-tests.yml"
+
+jobs:
+  room-control-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run room-control safety tests
+        run: python -m unittest discover -s tests -p "test_room_devices.py" -v
