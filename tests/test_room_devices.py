@@ -44,6 +44,25 @@ class RoomDeviceTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertIn("communication failed", result["message"])
 
+    def test_truthy_non_boolean_success_is_rejected(self):
+        class AmbiguousAdapter:
+            def control(self, command):
+                return {"ok": "false", "message": "not actually successful"}
+
+        register_adapter("light", AmbiguousAdapter())
+        result = control_device("light", "on")
+        self.assertFalse(result["ok"])
+        self.assertIn("invalid response", result["message"])
+
+    def test_missing_success_flag_is_rejected(self):
+        class IncompleteAdapter:
+            def control(self, command):
+                return {"message": "command sent"}
+
+        register_adapter("ac", IncompleteAdapter())
+        result = control_device("ac", "off")
+        self.assertFalse(result["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()
