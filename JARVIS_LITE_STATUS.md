@@ -25,14 +25,22 @@ This branch narrows the Mark LVIII project toward a small, always-available bedr
 
 No Windows runtime test has been performed from this repository branch. In particular, microphone capture, speaker playback, the wake phrase, reconnect behavior, and HUD show/hide still need to be tested on the target laptop.
 
-## Hardware dependency for room control
+## Selected room hardware
 
-Light and AC control cannot be completed safely or reliably until the actual devices are identified:
+- Light: BARDI Smart Light Bulb 12W RGBWW (Wi-Fi/Bluetooth, E27, 2.4 GHz Wi-Fi).
+- AC: BARDI Universal IR Remote 12M (Wi-Fi control, infrared blaster).
 
-- Light: smart bulb or a certified smart plug compatible with the lamp.
-- AC: an IR blaster compatible with the AC remote/protocol, or another supported control interface.
+The product family uses BARDI's Tuya-based platform, but this does not by itself prove that a user's BARDI app account can be authorized through a particular Tuya developer project or that the devices expose the same datapoints. Verify the account-linking and device-control route before enabling physical commands.
 
-Do not connect mains wiring directly as a DIY step. Use certified plug-in devices or have mains-side work handled by a qualified adult/electrician. Once the exact models are known, implement and test the matching driver behind a small room-control interface. Until then, do not pretend that a software-only command has physically switched a device.
+## Room-control code status
+
+- `actions/room_control.py` exposes a single JARVIS tool for light/AC ON, OFF, and STATUS.
+- `core/room_devices.py` provides a small adapter registry so light and AC integrations stay independent.
+- The interface is fail-closed: until a verified adapter is registered, it reports that the device is not connected and never claims a command succeeded.
+- `tests/test_room_devices.py` covers the unconfigured state, adapter dispatch, invalid devices, and adapter failures.
+- `config/room_devices.json` is ignored by Git and must never be committed if later used for local device IDs or credentials.
+
+Do not connect mains wiring directly as a DIY step. Use the bulb's normal fitting and have any mains-side work handled by a qualified adult/electrician.
 
 ## Release checklist
 
@@ -40,7 +48,8 @@ Do not connect mains wiring directly as a DIY step. Use certified plug-in device
 2. Launch the app and verify the microphone, speaker, and Gemini Live session.
 3. Install/download the Hey Jarvis model from the app and test wake/sleep cycles.
 4. Confirm that the HUD stays hidden in standby and returns on wake.
-5. Identify the exact light and AC hardware, then implement their drivers.
-6. Test ON/OFF commands against the real devices and document recovery behavior if a device is offline.
+5. Verify BARDI/Tuya account authorization and supported datapoints for both selected devices.
+6. Implement and register separate BARDI bulb and IR-remote adapters.
+7. Test ON/OFF commands against the real devices and document recovery behavior if a device is offline.
 
 A release is complete only after the checks above pass on the target laptop and the actual room devices.
