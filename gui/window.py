@@ -121,9 +121,13 @@ class MainWindow(QMainWindow):
     _quiz_sig       = pyqtSignal(str, object, object)  # (topic, questions, grader)
     _quiz_hide_sig  = pyqtSignal()
     _review_sig     = pyqtSignal(str, str, object, object)  # document review payload
+    _show_window_sig = pyqtSignal()
+    _hide_window_sig = pyqtSignal()
 
     def __init__(self, face_path: str):
         super().__init__()
+        self._show_window_sig.connect(self._show_from_signal)
+        self._hide_window_sig.connect(self.hide)
         self._face_path = face_path
 
         # Load customization from config
@@ -464,6 +468,12 @@ class MainWindow(QMainWindow):
         LOOK.on_change(lambda _k: self._on_look_changed(_k))
         QTimer.singleShot(0, self._update_connectors)
         QTimer.singleShot(250, self._start_boot)
+
+    def _show_from_signal(self) -> None:
+        """Restore and raise the HUD on the Qt UI thread."""
+        self.showNormal()
+        self.raise_()
+        self.activateWindow()
 
     def _show_camera_frame(self, img_bytes: bytes):
         """Slot — display camera preview overlay (main thread)."""
