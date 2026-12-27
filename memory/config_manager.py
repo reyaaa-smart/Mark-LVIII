@@ -167,8 +167,8 @@ def save_voice(voice_name: str) -> None:
 
 
 def get_wake_word_enabled() -> bool:
-    """Whether local wake-word gating is on (assistant sleeps until 'Hey Jarvis')."""
-    return load_api_keys().get("wake_word_enabled", False)
+    """Whether local wake-word gating is on; enabled by default for JARVIS Lite."""
+    return load_api_keys().get("wake_word_enabled", True)
 
 
 @_locked
