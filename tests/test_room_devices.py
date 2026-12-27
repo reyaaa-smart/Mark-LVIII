@@ -2,6 +2,7 @@
 import unittest
 
 from core.room_devices import control_device, register_adapter, unregister_adapter
+from actions.room_control import TOOL, room_control
 
 
 class FakeAdapter:
@@ -17,6 +18,15 @@ class RoomDeviceTests(unittest.TestCase):
     def tearDown(self):
         unregister_adapter("light")
         unregister_adapter("ac")
+
+    def test_room_control_action_is_discoverable(self):
+        self.assertEqual(TOOL["name"], "room_control")
+        self.assertTrue(callable(TOOL["handler"]))
+        self.assertEqual(TOOL["parameters"]["required"], ["device", "command"])
+
+    def test_action_reports_unconfigured_hardware_honestly(self):
+        result = room_control({"device": "ac", "command": "on"})
+        self.assertIn("not connected", result.lower())
 
     def test_unconfigured_device_never_claims_success(self):
         result = control_device("light", "on")
