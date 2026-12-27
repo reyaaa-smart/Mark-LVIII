@@ -106,6 +106,14 @@ class JarvisUI:
         self.root = _RootShim(self._app)
         self._win.show()
 
+    def show_window(self) -> None:
+        """Thread-safe: restore the HUD when the wake word is detected."""
+        self._win._show_window_sig.emit()
+
+    def hide_window(self) -> None:
+        """Thread-safe: hide the HUD while JARVIS remains in wake-word standby."""
+        self._win._hide_window_sig.emit()
+
     @property
     def muted(self) -> bool:
         return self._win._muted
