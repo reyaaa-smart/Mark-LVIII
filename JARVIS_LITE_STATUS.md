@@ -53,3 +53,9 @@ Do not connect mains wiring directly as a DIY step. Use the bulb's normal fittin
 7. Test ON/OFF commands against the real devices and document recovery behavior if a device is offline.
 
 A release is complete only after the checks above pass on the target laptop and the actual room devices.
+## BARDI/Tuya integration research
+
+- Added `docs/BARDI_TUYA_INTEGRATION.md` with the compatibility gate, vendor questions, cloud setup checklist, credential-handling rules, and AC IR feedback caveat.
+- Research confirms BARDI describes its platform as Tuya-based but does not recommend open API use. Tuya's documented cloud setup requires a Smart Home project, an IoT Core plan, API authorization, and supported app/account linking.
+- A BARDI consumer account is not assumed to be linkable just because the platform is Tuya-based. BARDI must confirm the supported account-linking method for the exact BARDI Smart Home app/account before a cloud adapter is implemented.
+- No API keys, account credentials, or device IDs have been added to the repository. Physical control remains disabled until compatibility and real-device tests pass.
