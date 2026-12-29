@@ -64,3 +64,8 @@ A release is complete only after the checks above pass on the target laptop and 
 
 - Added `docs/WINDOWS_FIRST_RUN.md` with the Windows 10 setup sequence: Python 3.11, branch clone, virtual environment, dependency installation, preflight, first launch, microphone permissions, and staged wake-word testing.
 - The guide distinguishes setup/preflight from actual runtime verification. No Windows laptop test has been claimed or recorded.
+
+## Room-device acceptance test plan
+
+- Added `docs/ROOM_DEVICE_TEST_PLAN.md` with separate acceptance tests for the BARDI bulb and AC IR control.
+- The plan explicitly distinguishes a sent IR command from confirmed AC state, and keeps all vendor/account assumptions behind an official compatibility check.
