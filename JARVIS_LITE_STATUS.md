@@ -59,3 +59,8 @@ A release is complete only after the checks above pass on the target laptop and 
 - Research confirms BARDI describes its platform as Tuya-based but does not recommend open API use. Tuya's documented cloud setup requires a Smart Home project, an IoT Core plan, API authorization, and supported app/account linking.
 - A BARDI consumer account is not assumed to be linkable just because the platform is Tuya-based. BARDI must confirm the supported account-linking method for the exact BARDI Smart Home app/account before a cloud adapter is implemented.
 - No API keys, account credentials, or device IDs have been added to the repository. Physical control remains disabled until compatibility and real-device tests pass.
+
+## Windows first-run guide
+
+- Added `docs/WINDOWS_FIRST_RUN.md` with the Windows 10 setup sequence: Python 3.11, branch clone, virtual environment, dependency installation, preflight, first launch, microphone permissions, and staged wake-word testing.
+- The guide distinguishes setup/preflight from actual runtime verification. No Windows laptop test has been claimed or recorded.
